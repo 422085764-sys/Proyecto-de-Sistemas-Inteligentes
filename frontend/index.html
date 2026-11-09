@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garden Together · Identificador de plantas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Grenze:wght@400;500;600&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<!-- Íconos dibujados a mano (sprite SVG) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sol" viewBox="0 0 48 48"><g stroke="#3a2510" stroke-width="2" stroke-linejoin="round"><path fill="#e9a23b" d="M24 2l3 7 6-5 0 8 8-2-4 7 8 2-7 4 7 4-8 2 4 7-8-2 0 8-6-5-3 7-3-7-6 5 0-8-8 2 4-7-8-2 7-4-7-4 8-2-4-7 8 2 0-8 6 5z"/><circle cx="24" cy="24" r="9" fill="#f6c45a"/></g></symbol>
+    <symbol id="i-termometro" viewBox="0 0 48 48"><g stroke="#3a2510" stroke-width="2.2"><rect x="19" y="4" width="10" height="30" rx="5" fill="#efe3c8"/><circle cx="24" cy="37" r="8" fill="#c2412d"/><rect x="22" y="14" width="4" height="22" fill="#c2412d" stroke="none"/></g><path d="M31 10h4M31 16h3M31 22h4" stroke="#3a2510" stroke-width="2"/></symbol>
+    <symbol id="i-gota" viewBox="0 0 48 48"><path d="M24 4C18 16 11 23 11 31a13 13 0 0026 0c0-8-7-15-13-27z" fill="#7fb2d6" stroke="#2c3e50" stroke-width="2.2"/><path d="M18 30c0 4 2 7 5 8" stroke="#e8f3fb" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="i-flor" viewBox="0 0 48 48"><g stroke="#4a1f22" stroke-width="2"><g fill="#d98794"><ellipse cx="24" cy="12" rx="7" ry="9"/><ellipse cx="24" cy="12" rx="7" ry="9" transform="rotate(72 24 24)"/><ellipse cx="24" cy="12" rx="7" ry="9" transform="rotate(144 24 24)"/><ellipse cx="24" cy="12" rx="7" ry="9" transform="rotate(216 24 24)"/><ellipse cx="24" cy="12" rx="7" ry="9" transform="rotate(288 24 24)"/></g><circle cx="24" cy="24" r="5" fill="#f2c14e"/></g></symbol>
+    <symbol id="i-hoja" viewBox="0 0 48 48"><path d="M8 40C8 18 22 8 42 6c0 22-12 34-34 34z" fill="#c8742f" stroke="#3a2510" stroke-width="2.2"/><path d="M8 40L30 18M18 30h8M22 25v-7" stroke="#3a2510" stroke-width="2" fill="none"/></symbol>
+    <symbol id="i-copo" viewBox="0 0 48 48"><g stroke="#cfe3f0" stroke-width="3" stroke-linecap="round"><path d="M24 4v40M7 14l34 20M7 34l34-20"/><path d="M19 8l5 5 5-5M19 40l5-5 5 5" fill="none"/></g></symbol>
+    <symbol id="i-lente" viewBox="0 0 48 48"><g stroke="#2a1c10" stroke-width="2.4"><path d="M6 26a18 16 0 0136 0v6H6z" fill="#7d7a70"/><rect x="10" y="26" width="28" height="9" rx="2" fill="#4b4a44"/><circle cx="18" cy="30.5" r="3" fill="#9fd3c7"/><circle cx="30" cy="30.5" r="3" fill="#9fd3c7"/></g><path d="M24 10v8M14 14l4 6M34 14l-4 6" stroke="#2a1c10" stroke-width="2"/></symbol>
+    <symbol id="i-brote" viewBox="0 0 48 48"><g stroke="#20301a" stroke-width="2.2"><path d="M24 44V22" fill="none"/><path d="M24 26C14 26 8 20 7 10c10 0 17 5 17 16z" fill="#5c8a3a"/><path d="M24 22c0-10 7-16 17-16-1 11-7 16-17 16z" fill="#79a64a"/><path d="M12 44h24l-3-6H15z" fill="#6b4a2b"/></g></symbol>
+    <symbol id="i-maceta" viewBox="0 0 48 48"><g stroke="#2a1c10" stroke-width="2.2"><path d="M24 24c-6-2-10-8-9-15 7 1 10 7 9 15zM24 24c5-3 11-3 14 2-5 4-11 3-14-2z" fill="#5c8a3a"/><path d="M10 24h28l-2 4H12z" fill="#b5653a"/><path d="M12 28h24l-3 16H15z" fill="#a0532d"/></g></symbol>
+    <symbol id="i-mapa" viewBox="0 0 48 48"><g stroke="#2a1c10" stroke-width="2.2" stroke-linejoin="round"><path d="M4 10l13-4 14 4 13-4v32l-13 4-14-4-13 4z" fill="#d9c49b"/><path d="M17 6v32M31 10v32" fill="none"/></g><path d="M8 18c4 2 6-2 9 0M21 26c3-3 6 1 8-1M34 20l4 4m0-4l-4 4" stroke="#8a3b2a" stroke-width="2" fill="none"/></symbol>
+    <symbol id="i-libro" viewBox="0 0 48 48"><g stroke="#1e140b" stroke-width="2.2"><path d="M8 6h28a4 4 0 014 4v32H12a4 4 0 01-4-4z" fill="#5a3a22"/><path d="M8 38a4 4 0 014-4h28" fill="none"/><path d="M22 14h6v4h4v6h-4v4h-6v-4h-4v-6h4z" fill="#d6b56d"/></g></symbol>
+    <symbol id="i-engrane" viewBox="0 0 48 48"><path d="M20 3h8l1 6 5 2 5-4 6 6-4 5 2 5 6 1v8l-6 1-2 5 4 5-6 6-5-4-5 2-1 6h-8l-1-6-5-2-5 4-6-6 4-5-2-5-6-1v-8l6-1 2-5-4-5 6-6 5 4 5-2z" fill="#4b4a44" stroke="#1e140b" stroke-width="2"/><circle cx="24" cy="24" r="7" fill="#d9c49b" stroke="#1e140b" stroke-width="2"/></symbol>
+    <symbol id="i-regadera" viewBox="0 0 48 48"><g stroke="#1e140b" stroke-width="2.2" stroke-linejoin="round"><path d="M12 18h20v20H12z" fill="#8f9aa0"/><path d="M32 22l12-8-2-3-12 6" fill="#8f9aa0"/><path d="M12 22c-6 0-8 4-8 8s3 6 8 6" fill="none"/><path d="M15 18c0-6 14-6 14 0" fill="none"/></g></symbol>
+    <symbol id="i-semillas" viewBox="0 0 48 48"><g stroke="#1e140b" stroke-width="2.2"><path d="M10 10h28l-2 34H12z" fill="#d8c18f"/><path d="M10 10l4-5h20l4 5" fill="#c4a96f"/><circle cx="24" cy="26" r="7" fill="#c75a4a"/><path d="M24 19v-3M20 22l-2-2" fill="none"/></g></symbol>
+    <symbol id="i-pala" viewBox="0 0 48 48"><g stroke="#1e140b" stroke-width="2.2" stroke-linejoin="round"><path d="M28 20l12-12M38 4l6 6-4 4-6-6z" fill="#7a4e2c"/><path d="M28 20L8 40c-2-8 2-18 10-22l4-4z" fill="#a8b0b4"/></g></symbol>
+    <symbol id="i-alerta" viewBox="0 0 48 48"><path d="M24 4l21 38H3z" fill="#e2a83a" stroke="#2a1c10" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 17v13" stroke="#2a1c10" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="36" r="2.4" fill="#2a1c10"/></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 48 48"><path d="M14 14l20 20M34 14L14 34" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+    <symbol id="i-raton" viewBox="0 0 48 48"><rect x="14" y="6" width="20" height="36" rx="10" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M24 6v12M14 18h20" stroke="currentColor" stroke-width="2.5"/></symbol>
+    <symbol id="i-tierra" viewBox="0 0 48 48"><path d="M4 38c4-10 10-16 20-16s16 6 20 16z" fill="#3b2b1d" stroke="#1e140b" stroke-width="2"/><circle cx="16" cy="32" r="1.6" fill="#7a5f45"/><circle cx="28" cy="29" r="1.6" fill="#7a5f45"/><circle cx="34" cy="34" r="1.6" fill="#7a5f45"/></symbol>
+    <symbol id="i-nube" viewBox="0 0 48 48"><path d="M12 30a8 8 0 010-16 11 11 0 0121-2 8 8 0 013 18z" fill="#b9cfdd" stroke="#2c3e50" stroke-width="2.2"/><path d="M16 36l-2 5M24 36l-2 5M32 36l-2 5" stroke="#5b8db3" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-calavera" viewBox="0 0 48 48"><path d="M24 5c-10 0-17 7-17 16 0 6 3 9 6 11v7h22v-7c3-2 6-5 6-11 0-9-7-16-17-16z" fill="#efe3c8" stroke="#2a1c10" stroke-width="2.2"/><circle cx="17" cy="22" r="4" fill="#2a1c10"/><circle cx="31" cy="22" r="4" fill="#2a1c10"/><path d="M20 39v-5M24 39v-5M28 39v-5" stroke="#2a1c10" stroke-width="2"/></symbol>
+    <symbol id="i-ventana" viewBox="0 0 64 64"><rect x="8" y="6" width="34" height="44" fill="#8fb6c9" stroke="#2a1c10" stroke-width="2.5"/><path d="M25 6v44M8 28h34" stroke="#2a1c10" stroke-width="2.5"/><path d="M4 50h42v6H4z" fill="#7a5233" stroke="#2a1c10" stroke-width="2"/><path d="M44 4c4 8 4 40 0 50" fill="#c9b48a" stroke="#2a1c10" stroke-width="2"/><path d="M12 10l8 8M28 10l10 10" stroke="#d8ecf5" stroke-width="2"/></symbol>
+  </defs>
+</svg>
+
+<div class="escena" aria-hidden="true">
+  <svg class="bosque" id="bosque" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1600 900"></svg>
+  <div class="niebla"></div>
+</div>
+
+<div class="app">
+  <!-- Barra superior -->
+  <header class="barra">
+    <div class="logo">
+      <svg class="logo-rama" viewBox="0 0 80 90"><path d="M40 88C38 60 30 40 12 24M36 60C44 44 56 34 70 30M24 38c-6-2-12 0-16 4M50 40c2-8 0-16-4-22M30 30c2-8 8-14 14-16" stroke="#cbb48a" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#8aa05a" stroke="#2a1c10" stroke-width="1.5"><ellipse cx="12" cy="22" rx="6" ry="3" transform="rotate(-30 12 22)"/><ellipse cx="70" cy="28" rx="6" ry="3" transform="rotate(20 70 28)"/><ellipse cx="46" cy="16" rx="6" ry="3" transform="rotate(-60 46 16)"/><ellipse cx="8" cy="42" rx="5" ry="2.6"/></g></svg>
+      <h1><span>Garden</span><span>Together</span></h1>
+    </div>
+
+    <ul class="clima">
+      <li><svg><use href="#i-sol"/></svg><span id="dia">Día 1</span></li>
+      <li><svg><use href="#i-termometro"/></svg><span id="temperatura">-- °C</span></li>
+      <li><svg><use href="#i-gota"/></svg><span id="humedad">Humedad: --%</span></li>
+      <li><svg><use id="icono-estacion" href="#i-flor"/></svg><span id="estacion">Primavera</span></li>
+    </ul>
+
+    <div class="escanear">
+      <button class="pergamino boton-escanear" id="btn-escanear" aria-haspopup="true" aria-expanded="false">
+        <svg><use href="#i-lente"/></svg><span>Escanear planta</span><span class="flecha">&#8964;</span>
+      </button>
+      <div class="pergamino menu-escanear" id="menu-escanear" hidden>
+        <button data-accion="camara">Usar cámara</button>
+        <button data-accion="subir">Subir una foto</button>
+      </div>
+      <input type="file" id="archivo" accept="image/*" capture="environment" hidden>
+    </div>
+  </header>
+
+  <!-- Menú lateral -->
+  <nav class="menu" aria-label="Secciones">
+    <button class="pergamino activo" data-vista="explorador"><svg><use href="#i-brote"/></svg>Explorador</button>
+    <button class="pergamino" data-vista="jardin"><svg><use href="#i-maceta"/></svg>Mi Jardín</button>
+    <button class="pergamino" data-vista="mapa"><svg><use href="#i-mapa"/></svg>Mapa de Supervivencia</button>
+    <button class="pergamino" data-vista="base"><svg><use href="#i-libro"/></svg>Base de Datos</button>
+    <button class="pergamino" data-vista="ajustes"><svg><use href="#i-engrane"/></svg>Ajustes</button>
+    <button class="pergamino aviso-agua" id="aviso-agua" hidden><svg><use href="#i-gota"/></svg><span id="aviso-agua-texto">Necesita agua pronto...</span></button>
+  </nav>
+
+  <!-- Vistas centrales -->
+  <main class="centro">
+    <section class="vista activa" id="vista-explorador">
+      <div class="pergamino cartel" id="cartel">
+        <h2 id="cartel-titulo">Modo exploración activado</h2>
+        <p id="cartel-texto">Apunta tu casco hacia una planta para descubrir sus cuidados.</p>
+      </div>
+      <div class="visor" id="visor" tabindex="0" aria-label="Zona de escaneo. Arrastra una foto o usa Escanear planta">
+        <video id="video" playsinline muted hidden></video>
+        <img id="foto" alt="Foto a identificar" hidden>
+        <div class="visor-vacio" id="visor-vacio">
+          <svg><use href="#i-brote"/></svg>
+          <p>Arrastra una foto aquí<br>o usa <b>Escanear planta</b></p>
+        </div>
+        <span class="esquina e1"></span><span class="esquina e2"></span><span class="esquina e3"></span><span class="esquina e4"></span>
+        <div class="linea-escaneo"></div>
+      </div>
+      <button class="pergamino boton-capturar" id="btn-capturar" hidden>Capturar <kbd>E</kbd></button>
+    </section>
+
+    <section class="vista" id="vista-jardin">
+      <div class="pergamino cabecera"><h2>Mi Jardín</h2><p>Selecciona una planta y usa la regadera o la pala de tu inventario.</p></div>
+      <div class="rejilla" id="lista-jardin"></div>
+    </section>
+
+    <section class="vista" id="vista-mapa">
+      <div class="pergamino cabecera"><h2>Mapa de Supervivencia</h2><p>Dónde acomodar cada planta de tu jardín según la luz que necesita.</p></div>
+      <div class="zonas" id="zonas"></div>
+    </section>
+
+    <section class="vista" id="vista-base">
+      <div class="pergamino cabecera">
+        <h2>Base de Datos</h2>
+        <input type="search" id="buscar" placeholder="Buscar por nombre común o científico">
+      </div>
+      <div class="rejilla" id="lista-base"></div>
+    </section>
+
+    <section class="vista" id="vista-ajustes">
+      <div class="pergamino cabecera"><h2>Ajustes</h2><p id="estado-servidor">Comprobando servidor...</p></div>
+      <form class="pergamino ajustes" id="form-ajustes">
+        <label>Dirección del servidor (API)
+          <input type="url" id="cfg-api" placeholder="http://localhost:8000">
+        </label>
+        <label>Confianza mínima para dar un resultado: <b id="cfg-umbral-valor">60%</b>
+          <input type="range" id="cfg-umbral" min="30" max="95" step="5">
+        </label>
+        <label class="fila"><input type="checkbox" id="cfg-guardar"> Guardar las fotos escaneadas para mejorar el modelo</label>
+        <div class="fila-botones">
+          <button type="button" class="boton-tinta" id="cfg-ubicacion">Usar mi ubicación para el clima</button>
+          <button type="submit" class="boton-tinta">Guardar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Panel de información de la planta -->
+  <aside class="pergamino panel" id="panel" hidden aria-live="polite">
+    <button class="cerrar" id="cerrar-panel" aria-label="Cerrar"><svg><use href="#i-cerrar"/></svg></button>
+    <div id="panel-contenido"></div>
+  </aside>
+
+  <!-- Inventario -->
+  <div class="inventario" role="toolbar" aria-label="Inventario">
+    <button class="ranura" id="herr-regadera" title="Regar la planta seleccionada"><svg><use href="#i-regadera"/></svg></button>
+    <button class="ranura" id="herr-semillas" title="Explorar la base de datos"><svg><use href="#i-semillas"/></svg></button>
+    <button class="ranura" id="herr-pala" title="Quitar la planta seleccionada del jardín"><svg><use href="#i-pala"/></svg></button>
+    <span class="ranura"></span><span class="ranura"></span><span class="ranura"></span><span class="ranura"></span><span class="ranura"></span>
+  </div>
+
+  <footer class="atajos">
+    <span><kbd>E</kbd> Seleccionar</span>
+    <span><kbd>ESC</kbd> Cerrar</span>
+    <span><svg><use href="#i-raton"/></svg> Mover</span>
+  </footer>
+</div>
+
+<div class="toast pergamino" id="toast" hidden></div>
+<span class="sello-demo" id="sello-demo" hidden title="No hay servidor: los resultados son simulados">Modo demo</span>
+
+<script src="js/datos-demo.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

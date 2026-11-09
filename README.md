@@ -1,0 +1,92 @@
+# Garden Together
+
+Identificador de plantas con aprendizaje automático. La persona toma o sube una foto, un modelo entrenado en Python reconoce la especie y la interfaz muestra sus cuidados: luz, riego, temperatura, humedad, maceta, suelo, advertencias, toxicidad y dónde colocarla.
+
+## Estructura
+
+```
+garden-together/
+├── frontend/                 Interfaz web (HTML, CSS y JavaScript sin frameworks)
+│   ├── index.html
+│   ├── css/estilos.css
+│   └── js/app.js             Lógica; se conecta con la API o entra en modo demo
+├── backend/                  API en Python con FastAPI
+│   ├── main.py               Rutas /api/...
+│   ├── modelo.py             Carga del modelo y predicción
+│   ├── base_datos.py         Supabase o archivos JSON locales
+│   ├── requirements.txt
+│   └── .env.example
+├── modelo/                   Aquí van plantas.keras y clases.json después de entrenar
+├── data/plantas.json         Catálogo de plantas con sus cuidados
+├── supabase/esquema.sql      Tablas de la base de datos
+└── entrenamiento/
+    ├── entrenar_modelo.py    Script para Google Colab
+    └── subir_plantas_supabase.py
+```
+
+## Cómo correrlo en tu computadora
+
+Necesitas Python 3.10 o más reciente.
+
+```bash
+cd garden-together
+python -m venv venv
+# Windows: venv\Scripts\activate     Mac/Linux: source venv/bin/activate
+pip install -r backend/requirements.txt
+uvicorn backend.main:app --reload
+```
+
+Abre http://localhost:8000. Mientras no exista `modelo/plantas.keras`, el backend responde con predicciones aleatorias (modo demo) para que puedas probar toda la interfaz. Si abres `frontend/index.html` con doble clic y sin servidor, la página también funciona con datos simulados y muestra un sello de "Modo demo".
+
+La cámara del navegador solo funciona en `localhost` o en sitios con HTTPS. Desde el celular en la misma red, usa la opción "Subir una foto", que abre la cámara del teléfono.
+
+## Conectar el modelo entrenado
+
+1. Entrena con `entrenamiento/entrenar_modelo.py` en Google Colab (instrucciones dentro del archivo).
+2. Copia `plantas.keras` y `clases.json` a la carpeta `modelo/`.
+3. Instala TensorFlow: `pip install tensorflow`.
+4. Revisa que el campo `clase_modelo` de cada planta en `data/plantas.json` sea idéntico al nombre de la carpeta del dataset. El backend también intenta relacionarlos por nombre científico si no coinciden.
+5. Reinicia el servidor. En Ajustes debe aparecer "Modelo: entrenado".
+
+Si prefieres PyTorch, solo cambia `backend/modelo.py`; el método `predecir` debe seguir regresando una lista de `{"clase", "confianza"}`.
+
+## Base de datos con Supabase (gratis)
+
+Supabase ofrece un plan gratuito con Postgres para la información y un almacenamiento de archivos para las fotos, sin tarjeta de crédito. Los límites del plan gratuito son 500 MB de base de datos y 1 GB de archivos; el backend reduce cada foto a 800 px antes de subirla, así que caben varios miles. Un proyecto gratuito se pausa si pasa una semana sin uso; se reactiva desde el panel.
+
+1. Crea una cuenta en supabase.com y un proyecto nuevo.
+2. En SQL Editor pega y ejecuta `supabase/esquema.sql`.
+3. En Project Settings > API copia la URL y la `service_role key`.
+4. Copia `backend/.env.example` como `backend/.env` y pega esos datos.
+5. Sube el catálogo: `python entrenamiento/subir_plantas_supabase.py`.
+6. Reinicia el servidor. En Ajustes debe decir "Datos: supabase".
+
+La clave `service_role` tiene acceso total. Solo va en `backend/.env`, que está en `.gitignore`. El navegador nunca se conecta directo a Supabase; todo pasa por la API.
+
+## Rutas de la API
+
+| Método | Ruta | Uso |
+|---|---|---|
+| GET | `/api/estado` | Si hay modelo cargado y qué base de datos se usa |
+| POST | `/api/identificar` | Recibe `imagen` (multipart) y regresa las 3 especies más probables con su ficha |
+| POST | `/api/escaneos/{id}/retro` | El usuario confirma o corrige la predicción |
+| GET | `/api/plantas` | Catálogo completo |
+| GET | `/api/plantas/{id}` | Una planta |
+| GET / POST | `/api/jardin` | Plantas guardadas por el usuario |
+| POST | `/api/jardin/{id}/regar` | Registra un riego |
+| DELETE | `/api/jardin/{id}` | Quita una planta del jardín |
+
+La documentación interactiva queda en http://localhost:8000/docs.
+
+## Funciones de la interfaz
+
+- Escaneo con cámara (tecla E para capturar), subida de archivo, arrastrar y soltar o pegar con Ctrl+V.
+- Si la confianza del modelo queda debajo del umbral (60 % por defecto, ajustable), la interfaz no inventa una respuesta: muestra las tres opciones más parecidas para que la persona elija.
+- Botones "¿Acertó?" que guardan si la predicción fue correcta. Con eso puedes calcular la precisión con fotos reales (vista `precision_real` en Supabase) y juntar fotos etiquetadas para reentrenar.
+- Mi Jardín con recordatorio de riego según los días de cada especie; la regadera del inventario registra el riego y la pala quita la planta.
+- Mapa de Supervivencia: acomoda tus plantas por zona de luz (sol, luz indirecta, poca luz).
+- Clima real en la barra superior con Open-Meteo, que es gratuito y no pide clave.
+
+## Publicarlo en internet (opcional)
+
+Para la presentación lo más seguro es correrlo en tu laptop. Si el profesor pide un enlace, puedes subir el proyecto a un servicio con plan gratuito para aplicaciones Python, como Render, apuntando el comando de inicio a `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`. Ten en cuenta que TensorFlow necesita bastante memoria; si el servicio gratuito se queda corto, convierte el modelo a TensorFlow Lite y usa `tflite-runtime`.
