@@ -32,9 +32,13 @@ Necesitas Python 3.10 o más reciente.
 ```bash
 cd garden-together
 python -m venv venv
+# Activamos el entorno dependiendo del sistema que este ocupando
 # Windows: venv\Scripts\activate     Mac/Linux: source venv/bin/activate
 pip install -r backend/requirements.txt
+#Activamos el servidor
 uvicorn backend.main:app --reload
+
+
 ```
 
 Abre http://localhost:8000. Mientras no exista `modelo/plantas.keras`, el backend responde con predicciones aleatorias (modo demo) para que puedas probar toda la interfaz. Si abres `frontend/index.html` con doble clic y sin servidor, la página también funciona con datos simulados y muestra un sello de "Modo demo".
