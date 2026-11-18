@@ -104,7 +104,7 @@ const api = {
 };
 
 // ---------- Utilidades ----------
-const hoyISO = () => new Date().toISOString().slice(0, 10);
+const hoyISO = () => new Date().toLocaleDateString("en-CA"); // AAAA-MM-DD en hora local (igual que el backend)
 const plantaPorId = (id) => estado.plantas.find((p) => p.id === id);
 const pct = (x) => `${Math.round(x * 100)}%`;
 const escapar = (t = "") => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -315,7 +315,9 @@ function pintarDudoso(r, trasError = false) {
     const b = ev.target.closest("button");
     if (!b) return;
     const id = b.dataset.id || null;
-    await api.retro(r.escaneo_id, false, id).catch(() => {});
+    // Si elige la primera opción del modelo (y no viene de un "No"), la predicción sí fue correcta
+    const correcta = !trasError && !!id && id === r.resultados[0]?.planta?.id;
+    await api.retro(r.escaneo_id, correcta, id).catch(() => {});
     if (id) pintarPanel(plantaPorId(id)); else { cerrarPanel(); aviso("Gracias. Intenta con otra foto."); }
   };
 }

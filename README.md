@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Garden Together
 
 Identificador de plantas con aprendizaje automático. La persona toma o sube una foto, un modelo entrenado en Python reconoce la especie y la interfaz muestra sus cuidados: luz, riego, temperatura, humedad, maceta, suelo, advertencias, toxicidad y dónde colocarla.
@@ -27,19 +26,20 @@ garden-together/
 
 ## Cómo correrlo en tu computadora
 
-Necesitas Python 3.10 o más reciente.
+Necesitas **Python 3.12** (TensorFlow todavía no soporta 3.14).
 
-```bash
-cd garden-together
-python -m venv venv
-# Activamos el entorno dependiendo del sistema que este ocupando
-# Windows: venv\Scripts\activate     Mac/Linux: source venv/bin/activate
-pip install -r backend/requirements.txt
-#Activamos el servidor
+En Windows crea el entorno en una **ruta corta fuera del proyecto**: TensorFlow trae archivos con rutas muy largas y, si el venv queda dentro de una carpeta larga, la instalación falla por el límite de 260 caracteres de Windows.
+
+```powershell
+py install 3.12
+py -V:3.12 -m venv C:\Users\<tu_usuario>\venvs\garden-together
+C:\Users\<tu_usuario>\venvs\garden-together\Scripts\Activate.ps1
+pip install -r backend/requirements.txt tensorflow scikit-learn matplotlib
+# Desde la carpeta del proyecto:
 uvicorn backend.main:app --reload
-
-
 ```
+
+En Mac/Linux: `python3.12 -m venv venv && source venv/bin/activate` y los mismos `pip install`.
 
 Abre http://localhost:8000. Mientras no exista `modelo/plantas.keras`, el backend responde con predicciones aleatorias (modo demo) para que puedas probar toda la interfaz. Si abres `frontend/index.html` con doble clic y sin servidor, la página también funciona con datos simulados y muestra un sello de "Modo demo".
 
@@ -47,10 +47,10 @@ La cámara del navegador solo funciona en `localhost` o en sitios con HTTPS. Des
 
 ## Conectar el modelo entrenado
 
-1. Entrena con `entrenamiento/entrenar_modelo.py` en Google Colab (instrucciones dentro del archivo).
-2. Copia `plantas.keras` y `clases.json` a la carpeta `modelo/`.
-3. Instala TensorFlow: `pip install tensorflow`.
-4. Revisa que el campo `clase_modelo` de cada planta en `data/plantas.json` sea idéntico al nombre de la carpeta del dataset. El backend también intenta relacionarlos por nombre científico si no coinciden.
+1. Revisa las fotos: `python entrenamiento/revisar_imagenes.py` (una carpeta por planta en `Imagenes/`; se entrenan las que tienen 5 fotos o más).
+2. Entrena en local: `python entrenamiento/entrenar_modelo.py` (unos 10 minutos en CPU). Deja `plantas.keras`, `clases.json`, `plantas.tflite`, gráficas y `reporte.json` en `modelo/`. También existe `entrenar_modelo.ipynb` para Google Colab.
+3. Si entrenas en otra máquina, instala en el backend la **misma versión** de TensorFlow que dice `modelo/reporte.json`.
+4. Revisa que el campo `clase_modelo` de cada planta en `data/plantas.json` sea idéntico al nombre de su carpeta en `Imagenes/` (por ejemplo `Arbol_paraguas`).
 5. Reinicia el servidor. En Ajustes debe aparecer "Modelo: entrenado".
 
 Si prefieres PyTorch, solo cambia `backend/modelo.py`; el método `predecir` debe seguir regresando una lista de `{"clase", "confianza"}`.
