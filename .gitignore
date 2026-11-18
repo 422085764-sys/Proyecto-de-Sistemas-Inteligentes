@@ -4,5 +4,6 @@ data/escaneos/*.jpg
 data/jardin.json
 data/escaneos.json
 dataset/
+.claude/
 *.keras
 venv/
