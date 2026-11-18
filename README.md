@@ -1,3 +1,4 @@
+
 # Garden Together
 
 Identificador de plantas con aprendizaje automático. La persona toma o sube una foto, un modelo entrenado en Python reconoce la especie y la interfaz muestra sus cuidados: luz, riego, temperatura, humedad, maceta, suelo, advertencias, toxicidad y dónde colocarla.
