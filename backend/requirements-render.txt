@@ -1,0 +1,13 @@
+# Dependencias para el servidor en Render (plan gratis, 512 MB de RAM).
+# NO incluye TensorFlow (~500 MB en memoria): el modelo se sirve con
+# modelo/plantas.tflite y LiteRT, que pesa unos MB.
+# Para desarrollo y entrenamiento en tu computadora usa backend/requirements.txt.
+
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+python-dotenv>=1.0
+supabase>=2.4
+pillow>=10.0
+numpy>=1.26
+ai-edge-litert>=2.0          # intérprete TFLite (LiteRT), sucesor de tflite-runtime

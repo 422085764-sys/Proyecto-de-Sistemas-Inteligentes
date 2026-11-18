@@ -101,6 +101,12 @@ def main() -> None:
     if not problemas:
         print("  ninguno")
 
+    if "No_planta" in conteo:
+        n = conteo["No_planta"]
+        print(f"\nClase No_planta: {n} fotos" + ("" if n >= 100 else "  (recomendado: 100 o más, muy variadas)"))
+    else:
+        print("\nAVISO: no existe Imagenes/No_planta/. Sin ella, el modelo siempre responde con alguna planta.")
+
     salida = RAIZ / "entrenamiento" / "clases_incluidas.json"
     salida.write_text(json.dumps(incluidas, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\nLista de clases a entrenar guardada en {salida.relative_to(RAIZ)}")

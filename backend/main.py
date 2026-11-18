@@ -19,7 +19,7 @@ from fastapi.staticfiles import StaticFiles  # noqa: E402
 from pydantic import BaseModel  # noqa: E402
 
 from .base_datos import crear_base, normalizar  # noqa: E402
-from .modelo import Clasificador  # noqa: E402
+from .modelo import CLASE_NO_PLANTA, Clasificador  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 TAMANO_MAX = 8 * 1024 * 1024  # 8 MB por foto
@@ -45,7 +45,7 @@ def buscar_planta(clase: str) -> dict | None:
 
 @app.get("/api/estado")
 def estado():
-    return {"modo_modelo": clasificador.modo, "base_datos": base.nombre,
+    return {"modo_modelo": clasificador.modo, "motor": clasificador.motor, "base_datos": base.nombre,
             "clases": len(clasificador.clases), "plantas": len(base.plantas())}
 
 
@@ -59,14 +59,23 @@ async def identificar(imagen: UploadFile = File(...), guardar: bool = Form(True)
 
     clases_demo = [p.get("clase_modelo") or p["id"] for p in base.plantas()]
     try:
-        predicciones = clasificador.predecir(datos, clases_demo)
+        # top 4: si "No_planta" aparece entre ellas, igual quedan 3 opciones de plantas
+        predicciones = clasificador.predecir(datos, clases_demo, top_k=4)
     except Exception as e:  # imagen corrupta o formato raro
         raise HTTPException(400, f"No se pudo procesar la imagen: {e}")
 
+    if predicciones[0]["clase"] == CLASE_NO_PLANTA:
+        # No se guarda la foto: puede ser una persona u otra cosa privada
+        return {"modo": clasificador.modo, "es_planta": False, "escaneo_id": None,
+                "confianza_no_planta": predicciones[0]["confianza"], "resultados": []}
+
     resultados = []
     for pred in predicciones:
+        if pred["clase"] == CLASE_NO_PLANTA:
+            continue
         planta = buscar_planta(pred["clase"])
         resultados.append({**pred, "planta": planta})
+    resultados = resultados[:3]
 
     principal = resultados[0]
     escaneo = None
@@ -76,7 +85,7 @@ async def identificar(imagen: UploadFile = File(...), guardar: bool = Form(True)
         except Exception as e:  # que una falla al guardar no rompa la identificación
             print(f"[datos] No se pudo guardar el escaneo: {e}")
 
-    return {"modo": clasificador.modo, "escaneo_id": escaneo["id"] if escaneo else None,
+    return {"modo": clasificador.modo, "es_planta": True, "escaneo_id": escaneo["id"] if escaneo else None,
             "resultados": resultados}
 
 

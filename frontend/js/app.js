@@ -224,6 +224,11 @@ async function analizar(blob) {
   cartel("Analizando...", "El explorador está comparando las hojas con su bitácora.");
   try {
     const r = await api.identificar(blob);
+    if (r.es_planta === false) {
+      cerrarPanel();
+      cartel("Eso no parece una planta", "Apunta a una sola planta, de cerca y con buena luz, e intenta de nuevo.");
+      return;
+    }
     const [mejor, ...otras] = r.resultados;
     if (!mejor?.planta || mejor.confianza < config.umbral) {
       pintarDudoso(r);

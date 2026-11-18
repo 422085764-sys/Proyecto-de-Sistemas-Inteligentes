@@ -1,89 +1,52 @@
 {
   "tensorflow": "2.21.0",
   "keras": "3.15.1",
-  "clases": 59,
+  "clases": 97,
   "excluidas": [
-    "Aglaonema_rojo",
-    "Aralia_japonesa",
-    "Arbol_de_jade",
-    "Bambu_de_la_suerte",
-    "Boj",
-    "Cactus_viejito",
-    "Calatea",
-    "Capuchina",
-    "Collar_de_perlas",
-    "Diente_de_leon",
-    "Duranta",
-    "Esparrago_cola_de_zorro",
-    "Falsa_aralia",
-    "Falso_brezo",
-    "Farolito_chino",
-    "Ficus_hoja_de_violin",
-    "Filodendro_Birkin",
-    "Gazania",
-    "Granado",
-    "Haworthia_cebra",
-    "Higuera",
-    "Lantana",
-    "Lirio_africano",
-    "Monstera_adansonii",
-    "Nopal",
-    "Olivo",
-    "Oreja_de_elefante",
-    "Palma_abanico_Licuala",
-    "Palma_de_salon",
-    "Papayo",
-    "Pitaya",
-    "Planta_de_lunares",
-    "Planta_mosaico",
-    "Salvia_mexicana",
-    "Singonio",
-    "Tecomaria",
-    "Vinca",
-    "Zamioculca"
+    "Filodendro_Birkin"
   ],
   "fotos": {
-    "train": 561,
-    "val": 123,
-    "test": 123
+    "train": 791,
+    "val": 194,
+    "test": 194
   },
-  "exactitud_test": 0.8861788617886179,
-  "top3_test": 0.959349593495935,
+  "exactitud_test": 0.7010309278350515,
+  "top3_test": 0.8350515463917526,
   "umbral": [
     {
       "umbral": 0.3,
-      "cobertura": 0.991869918699187,
-      "exactitud": 0.8934426229508197
+      "cobertura": 0.8711340206185567,
+      "exactitud": 0.7751479289940828
     },
     {
       "umbral": 0.4,
-      "cobertura": 0.975609756097561,
-      "exactitud": 0.9083333333333333
+      "cobertura": 0.7938144329896907,
+      "exactitud": 0.8181818181818182
     },
     {
       "umbral": 0.5,
-      "cobertura": 0.959349593495935,
-      "exactitud": 0.923728813559322
+      "cobertura": 0.7216494845360825,
+      "exactitud": 0.8571428571428571
     },
     {
       "umbral": 0.6,
-      "cobertura": 0.9105691056910569,
-      "exactitud": 0.9553571428571429
+      "cobertura": 0.6701030927835051,
+      "exactitud": 0.8846153846153846
     },
     {
       "umbral": 0.7,
-      "cobertura": 0.8373983739837398,
-      "exactitud": 0.970873786407767
+      "cobertura": 0.5927835051546392,
+      "exactitud": 0.9304347826086956
     },
     {
       "umbral": 0.8,
-      "cobertura": 0.7398373983739838,
-      "exactitud": 1.0
+      "cobertura": 0.5154639175257731,
+      "exactitud": 0.95
     },
     {
       "umbral": 0.9,
-      "cobertura": 0.6260162601626016,
-      "exactitud": 1.0
+      "cobertura": 0.3865979381443299,
+      "exactitud": 0.9866666666666667
     }
   ]
 }
