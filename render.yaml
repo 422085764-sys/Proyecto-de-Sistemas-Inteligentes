@@ -1,0 +1,23 @@
+# Blueprint de Render: en el panel de Render elige New > Blueprint y selecciona
+# este repositorio. Las variables con "sync: false" te las pide al crear el servicio.
+services:
+  - type: web
+    name: garden-together
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements-render.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/estado
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: MODELO_MOTOR          # usa modelo/plantas.tflite (plantas.keras no está en git)
+        value: tflite
+      - key: TZ                    # fechas de riego en hora de México, no UTC
+        value: America/Mexico_City
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY          # secret / service_role key: solo aquí, nunca en el frontend
+        sync: false
+      - key: SUPABASE_BUCKET
+        value: escaneos

@@ -1,9 +1,22 @@
+# Dependencias de Garden Together (Python 3.12).
+# Instalar desde la carpeta del proyecto, con el venv activo:
+#     pip install -r backend/requirements.txt
+# Versiones probadas el 2026-11-17 en Windows 11 con Python 3.12.10.
+
+# --- API (backend/main.py, base_datos.py) ---
 fastapi>=0.110
 uvicorn[standard]>=0.29
-python-multipart>=0.0.9
-python-dotenv>=1.0
+python-multipart>=0.0.9      # recibir la foto en /api/identificar
+python-dotenv>=1.0           # leer backend/.env
+supabase>=2.4                # opcional: solo se usa si backend/.env tiene SUPABASE_URL
+
+# --- Imágenes y modelo (backend/modelo.py) ---
 pillow>=10.0
 numpy>=1.26
-supabase>=2.4
-# Instala TensorFlow cuando ya tengas el modelo entrenado (pesa ~500 MB):
-# tensorflow>=2.16
+# Debe ser la MISMA versión con la que se entrenó modelo/plantas.keras
+# (ver "tensorflow" en modelo/reporte.json). Incluye Keras 3. Pesa ~500 MB.
+tensorflow==2.21.0
+
+# --- Entrenamiento y métricas (entrenamiento/entrenar_modelo.py) ---
+scikit-learn>=1.4            # reporte por clase y matriz de confusión
+matplotlib>=3.8              # curvas.png y matriz_confusion.png

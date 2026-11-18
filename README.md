@@ -35,7 +35,7 @@ En Windows crea el entorno en una **ruta corta fuera del proyecto**: TensorFlow 
 py install 3.12
 py -V:3.12 -m venv C:\Users\<tu_usuario>\venvs\garden-together
 C:\Users\<tu_usuario>\venvs\garden-together\Scripts\Activate.ps1
-pip install -r backend/requirements.txt tensorflow scikit-learn matplotlib
+pip install -r backend/requirements.txt
 # Desde la carpeta del proyecto:
 uvicorn backend.main:app --reload
 ```
@@ -62,12 +62,12 @@ Supabase ofrece un plan gratuito con Postgres para la información y un almacena
 
 1. Crea una cuenta en supabase.com y un proyecto nuevo.
 2. En SQL Editor pega y ejecuta `supabase/esquema.sql`.
-3. En Project Settings > API copia la URL y la `service_role key`.
+3. Copia la **Project URL** (Project Settings > Data API) y una **secret key** (Project Settings > API Keys, empieza con `sb_secret_`). En proyectos antiguos sirve también la `service_role` key de la pestaña *Legacy*.
 4. Copia `backend/.env.example` como `backend/.env` y pega esos datos.
-5. Sube el catálogo: `python entrenamiento/subir_plantas_supabase.py`.
+5. Sube el catálogo (97 plantas): `python entrenamiento/subir_plantas_supabase.py`.
 6. Reinicia el servidor. En Ajustes debe decir "Datos: supabase".
 
-La clave `service_role` tiene acceso total. Solo va en `backend/.env`, que está en `.gitignore`. El navegador nunca se conecta directo a Supabase; todo pasa por la API.
+La secret key (o `service_role`) tiene acceso total. Solo va en `backend/.env`, que está en `.gitignore`. El navegador nunca se conecta directo a Supabase; todo pasa por la API.
 
 ## Rutas de la API
 
@@ -95,4 +95,11 @@ La documentación interactiva queda en http://localhost:8000/docs.
 
 ## Publicarlo en internet (opcional)
 
-Para la presentación lo más seguro es correrlo en tu laptop. Si el profesor pide un enlace, puedes subir el proyecto a un servicio con plan gratuito para aplicaciones Python, como Render, apuntando el comando de inicio a `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`. Ten en cuenta que TensorFlow necesita bastante memoria; si el servicio gratuito se queda corto, convierte el modelo a TensorFlow Lite y usa `tflite-runtime`.
+Para la presentación lo más seguro es correrlo en tu laptop. Para tener un enlace público, el repositorio ya incluye `render.yaml`:
+
+1. En render.com: **New > Blueprint** y elige este repositorio de GitHub.
+2. Render lee `render.yaml`: instala `backend/requirements-render.txt` (sin TensorFlow) y arranca con `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`.
+3. Te pide `SUPABASE_URL` y `SUPABASE_KEY`: pégalas ahí (nunca en el código).
+4. Al terminar, abre `https://<tu-servicio>.onrender.com/api/estado`: debe decir `"motor":"tflite"` y `"base_datos":"supabase"`.
+
+En Render el modelo se sirve con `modelo/plantas.tflite` y LiteRT (`ai-edge-litert`), que usa unos 90 MB de RAM; TensorFlow completo pasa de 500 MB y no cabe en el plan gratuito. `plantas.tflite` y `clases.json` deben estar en git (`plantas.keras` no se sube). El disco de Render se borra en cada reinicio, por eso allá se necesita Supabase. El plan gratuito se duerme tras 15 minutos sin visitas y tarda cerca de un minuto en despertar.
