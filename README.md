@@ -35,7 +35,7 @@ En Windows crea el entorno en una **ruta corta fuera del proyecto**: TensorFlow 
 py install 3.12
 py -V:3.12 -m venv C:\Users\<tu_usuario>\venvs\garden-together
 C:\Users\<tu_usuario>\venvs\garden-together\Scripts\Activate.ps1
-pip install -r backend/requirements.txt tensorflow scikit-learn matplotlib
+pip install -r backend/requirements.txt
 # Desde la carpeta del proyecto:
 uvicorn backend.main:app --reload
 ```
