@@ -5,3 +5,4 @@ data/jardin.json
 data/escaneos.json
 dataset/
 *.keras
+venv/
