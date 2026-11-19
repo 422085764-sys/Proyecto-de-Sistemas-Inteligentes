@@ -31,13 +31,13 @@ Necesitas **Python 3.12** (TensorFlow todavía no soporta 3.14).
 
 En Windows crea el entorno en una **ruta corta fuera del proyecto**: TensorFlow trae archivos con rutas muy largas y, si el venv queda dentro de una carpeta larga, la instalación falla por el límite de 260 caracteres de Windows.
 
-```powershell
-py install 3.12
-py -V:3.12 -m venv C:\Users\<tu_usuario>\venvs\garden-together
-C:\Users\<tu_usuario>\venvs\garden-together\Scripts\Activate.ps1
+```bash
+cd garden-together
+python -m venv venv
+# Windows: venv\Scripts\activate     Mac/Linux: source venv/bin/activate
 pip install -r backend/requirements.txt
-# Desde la carpeta del proyecto:
 uvicorn backend.main:app --reload
+
 ```
 
 En Mac/Linux: `python3.12 -m venv venv && source venv/bin/activate` y los mismos `pip install`.
