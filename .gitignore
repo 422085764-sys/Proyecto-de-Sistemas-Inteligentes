@@ -7,3 +7,4 @@ dataset/
 .claude/
 *.keras
 venv/
+Imagenes antes de procesar/
