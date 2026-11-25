@@ -3,7 +3,7 @@ Copia el catálogo de data/plantas.json a la tabla 'plantas' de Supabase.
 Ejecútalo una vez después de correr supabase/esquema.sql, y otra vez cada que
 edites el JSON:
 
-    python entrenamiento/subir_plantas_supabase.py
+    python herramientas/subir_plantas_supabase.py
 """
 import json
 import os

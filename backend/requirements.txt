@@ -1,11 +1,13 @@
 # Dependencias de Garden Together (Python 3.12).
-# Instalar desde la carpeta del proyecto, con el venv activo:
+# Instalar desde la carpeta del proyecto, con el entorno virtual activo:
 #     pip install -r backend/requirements.txt
-# Versiones probadas el 2026-11-17 en Windows 11 con Python 3.12.10.
+# Versiones probadas en Windows 11 con Python 3.12.10.
+# No requiere nada más: google.colab (en entrenar_modelo.py) solo existe dentro de Google Colab.
 
-# --- API (backend/main.py, base_datos.py) ---
+# --- API (backend/main.py, backend/base_datos.py) ---
 fastapi>=0.110
 uvicorn[standard]>=0.29
+pydantic>=2.0                # modelos de datos de la API
 python-multipart>=0.0.9      # recibir la foto en /api/identificar
 python-dotenv>=1.0           # leer backend/.env
 supabase>=2.4                # opcional: solo se usa si backend/.env tiene SUPABASE_URL
@@ -14,9 +16,12 @@ supabase>=2.4                # opcional: solo se usa si backend/.env tiene SUPAB
 pillow>=10.0
 numpy>=1.26
 # Debe ser la MISMA versión con la que se entrenó modelo/plantas.keras
-# (ver "tensorflow" en modelo/reporte.json). Incluye Keras 3. Pesa ~500 MB.
+# (ver "tensorflow" en modelo/reporte.json). Pesa ~500 MB.
 tensorflow==2.21.0
+keras>=3.12                  # viene con TensorFlow; se usa al guardar y cargar plantas.keras
+ai-edge-litert>=2.0          # leer modelo/plantas.tflite (MODELO_MOTOR=tflite o servidor sin TensorFlow)
 
-# --- Entrenamiento y métricas (entrenamiento/entrenar_modelo.py) ---
+# --- Preparar fotos, entrenar y métricas (entrenamiento/, herramientas/) ---
 scikit-learn>=1.4            # reporte por clase y matriz de confusión
 matplotlib>=3.8              # curvas.png y matriz_confusion.png
+openpyxl>=3.1                # leer Datos plantas.xlsx (herramientas/excel_a_json.py)
