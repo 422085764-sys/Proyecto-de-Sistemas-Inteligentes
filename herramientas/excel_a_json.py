@@ -1,5 +1,5 @@
 """
-Convierte el catálogo de Excel (Datos plantas.xlsx) en data/plantas.json, el archivo que usa la app.
+Convierte el catálogo de Excel (data/Datos plantas.xlsx) en data/plantas.json, el archivo que usa la app.
 
 Así el Excel es la fuente: se editan los cuidados ahí y este script actualiza el JSON.
 
@@ -31,7 +31,7 @@ from pathlib import Path
 import openpyxl
 
 RAIZ = Path(__file__).resolve().parent.parent
-EXCEL = RAIZ / "Datos plantas.xlsx"
+EXCEL = RAIZ / "data" / "Datos plantas.xlsx"
 SALIDA = RAIZ / "data" / "plantas.json"
 CLASES = RAIZ / "modelo" / "clases.json"
 HOJA = "Hoja1"

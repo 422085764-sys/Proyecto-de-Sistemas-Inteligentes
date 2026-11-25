@@ -19,8 +19,9 @@ garden-together/
 │   ├── requirements-render.txt  Dependencias del servidor en Render (sin TensorFlow)
 │   └── .env.example
 ├── modelo/                   Modelo entrenado: plantas.tflite, clases.json, reporte y gráficas
-├── data/plantas.json         Catálogo de plantas con sus cuidados (lo que lee la app)
-├── Datos plantas.xlsx        Catálogo editable; se convierte a data/plantas.json
+├── data/
+│   ├── Datos plantas.xlsx    Catálogo editable, con los datos de las visitas a 5 viveros
+│   └── plantas.json          Catálogo que lee la app (se genera desde el Excel)
 ├── Imagenes/                 Fotos limpias, una carpeta por planta (las usa el entrenamiento)
 ├── supabase/esquema.sql      Tablas de la base de datos
 ├── entrenamiento/            Scripts para preparar las fotos y entrenar el modelo
@@ -28,7 +29,7 @@ garden-together/
 │   ├── revisar_imagenes.py   Valida las fotos de Imagenes/
 │   └── entrenar_modelo.py    Entrena el modelo (local, o Google Colab con el .ipynb)
 ├── herramientas/             Scripts que no entrenan el modelo
-│   ├── excel_a_json.py       Convierte Datos plantas.xlsx en data/plantas.json
+│   ├── excel_a_json.py       Convierte data/Datos plantas.xlsx en data/plantas.json
 │   └── subir_plantas_supabase.py
 └── render.yaml               Configuración para publicarlo en Render
 ```
@@ -128,7 +129,7 @@ Para usar el modelo en otra computadora, instala ahí la **misma versión** de T
 
 ### 7. Editar el catálogo de cuidados (opcional)
 
-La fuente del catálogo es `Datos plantas.xlsx`. Después de editarlo:
+La fuente del catálogo es `data/Datos plantas.xlsx`, con los datos registrados en las visitas a 5 viveros y completados con los cuidados de cada especie. Después de editarlo:
 
 ```
 python herramientas/excel_a_json.py --solo-ver
