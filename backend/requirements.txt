@@ -24,4 +24,4 @@ ai-edge-litert>=2.0          # leer modelo/plantas.tflite (MODELO_MOTOR=tflite o
 # --- Preparar fotos, entrenar y métricas (entrenamiento/, herramientas/) ---
 scikit-learn>=1.4            # reporte por clase y matriz de confusión
 matplotlib>=3.8              # curvas.png y matriz_confusion.png
-openpyxl>=3.1                # leer Datos plantas.xlsx (herramientas/excel_a_json.py)
+openpyxl>=3.1                # leer data/Datos plantas.xlsx (herramientas/excel_a_json.py)
