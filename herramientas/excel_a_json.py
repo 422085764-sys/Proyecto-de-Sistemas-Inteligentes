@@ -1,25 +1,4 @@
-"""
-Convierte el catálogo de Excel (data/Datos plantas.xlsx) en data/plantas.json, el archivo que usa la app.
 
-Así el Excel es la fuente: se editan los cuidados ahí y este script actualiza el JSON.
-
-Uso (desde la carpeta del proyecto):
-    python herramientas/excel_a_json.py --solo-ver     # muestra qué cambiaría, sin escribir nada
-    python herramientas/excel_a_json.py                # escribe data/plantas.json
-Después, si usas Supabase: python herramientas/subir_plantas_supabase.py
-
-Columnas que lee de la hoja "Hoja1" (el orden no importa; acentos y mayúsculas tampoco):
-    Id, Nombre de la planta, nombre_cientifico, descripción, Luz, agua, riego_dias, temperatura,
-    humedad, maceta, Suelo, advertencias, ubicación, Zona, toxicidad, dificultad, imagen_url (opcional)
-- advertencias: varias en la misma celda, separadas por "; " y cada una empezando con mayúscula
-  (un ";" seguido de minúscula se considera parte de la misma advertencia).
-- Zona: solo sol, indirecta o sombra (lo exige supabase/esquema.sql).
-
-El Excel no tiene clase_modelo (el nombre de la clase del modelo). El script la conserva de
-data/plantas.json para cada id; si una planta no la tiene, se la asigna cuando su id coincide con
-una clase de modelo/clases.json (por ejemplo arbol_paraguas -> Arbol_paraguas); si no, queda vacía (null).
-Si hay errores (id repetido, zona inválida, riego no numérico...) no escribe nada.
-"""
 from __future__ import annotations
 
 import argparse
