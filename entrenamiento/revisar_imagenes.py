@@ -1,20 +1,4 @@
-"""
-Revisa la carpeta Imagenes/ antes de entrenar.
 
-Uso (desde la carpeta del proyecto):
-    python entrenamiento/revisar_imagenes.py
-    python entrenamiento/revisar_imagenes.py --minimo 5 --carpeta Imagenes
-
-Detecta:
-- Nombres de carpeta con espacios, acentos o caracteres raros (deben ser [A-Za-z0-9_]).
-- Archivos corruptos o que no son imagen, y formatos que no sean jpg/jpeg/png/webp.
-- Fotos duplicadas (mismo contenido): WhatsApp suele generar copias "(1)", "(2)".
-  Un duplicado que cae en train y en test infla la exactitud, por eso se reporta.
-- Tamaños muy pequeños (< 224 px de lado menor) o muy dispares.
-- Clases con menos fotos que el mínimo: se reportan como EXCLUIDAS del entrenamiento.
-
-Al final escribe entrenamiento/clases_incluidas.json con las clases que sí se entrenan.
-"""
 from __future__ import annotations
 
 import argparse
@@ -33,7 +17,7 @@ NOMBRE_VALIDO = re.compile(r"^[A-Za-z0-9_]+$")
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--carpeta", default=str(RAIZ / "Imagenes"))
+    ap.add_argument("--carpeta", default=str(RAIZ / "Imagenes antes de procesar"))
     ap.add_argument("--minimo", type=int, default=5, help="fotos mínimas por clase para entrenarla")
     args = ap.parse_args()
     origen = Path(args.carpeta)

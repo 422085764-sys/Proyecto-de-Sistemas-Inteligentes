@@ -57,7 +57,7 @@ if EN_COLAB:
 else:
     RAIZ = Path.cwd()     # ejecutar desde la carpeta del proyecto
     TRABAJO = RAIZ
-    ORIGEN = RAIZ / "Imagenes"
+    ORIGEN = RAIZ / "Imagenes antes de procesar"
     SALIDA = RAIZ / "modelo"
 
 DESTINO = TRABAJO / "dataset"   # copia dividida en train/val/test (está en .gitignore)
