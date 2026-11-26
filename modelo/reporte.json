@@ -1,52 +1,50 @@
 {
   "tensorflow": "2.21.0",
   "keras": "3.15.1",
-  "clases": 97,
-  "excluidas": [
-    "Filodendro_Birkin"
-  ],
+  "clases": 98,
+  "excluidas": [],
   "fotos": {
-    "train": 791,
-    "val": 194,
-    "test": 194
+    "train": 886,
+    "val": 200,
+    "test": 200
   },
-  "exactitud_test": 0.7010309278350515,
-  "top3_test": 0.8350515463917526,
+  "exactitud_test": 0.735,
+  "top3_test": 0.85,
   "umbral": [
     {
       "umbral": 0.3,
-      "cobertura": 0.8711340206185567,
-      "exactitud": 0.7751479289940828
+      "cobertura": 0.99,
+      "exactitud": 0.7424242424242424
     },
     {
       "umbral": 0.4,
-      "cobertura": 0.7938144329896907,
-      "exactitud": 0.8181818181818182
+      "cobertura": 0.955,
+      "exactitud": 0.7591623036649214
     },
     {
       "umbral": 0.5,
-      "cobertura": 0.7216494845360825,
-      "exactitud": 0.8571428571428571
+      "cobertura": 0.87,
+      "exactitud": 0.8160919540229885
     },
     {
       "umbral": 0.6,
-      "cobertura": 0.6701030927835051,
-      "exactitud": 0.8846153846153846
+      "cobertura": 0.79,
+      "exactitud": 0.8670886075949367
     },
     {
       "umbral": 0.7,
-      "cobertura": 0.5927835051546392,
-      "exactitud": 0.9304347826086956
+      "cobertura": 0.72,
+      "exactitud": 0.9027777777777778
     },
     {
       "umbral": 0.8,
-      "cobertura": 0.5154639175257731,
-      "exactitud": 0.95
+      "cobertura": 0.67,
+      "exactitud": 0.9253731343283582
     },
     {
       "umbral": 0.9,
-      "cobertura": 0.3865979381443299,
-      "exactitud": 0.9866666666666667
+      "cobertura": 0.565,
+      "exactitud": 0.9469026548672567
     }
   ]
 }

@@ -7,7 +7,7 @@
   "Aglaonema_rojo": {
     "test": 1,
     "val": 1,
-    "train": 4
+    "train": 3
   },
   "Alocasia": {
     "test": 1,
@@ -15,14 +15,14 @@
     "train": 4
   },
   "Aloe": {
-    "test": 3,
-    "val": 3,
-    "train": 11
+    "test": 4,
+    "val": 4,
+    "train": 16
   },
   "Amor_de_hombre": {
-    "test": 1,
-    "val": 1,
-    "train": 6
+    "test": 2,
+    "val": 2,
+    "train": 8
   },
   "Anturio": {
     "test": 2,
@@ -30,39 +30,39 @@
     "train": 6
   },
   "Aralia_japonesa": {
-    "test": 2,
-    "val": 2,
-    "train": 6
+    "test": 1,
+    "val": 1,
+    "train": 3
   },
   "Arbol_de_jade": {
-    "test": 2,
-    "val": 2,
+    "test": 1,
+    "val": 1,
     "train": 6
   },
   "Arbol_paraguas": {
     "test": 3,
     "val": 3,
-    "train": 15
+    "train": 17
   },
   "Azalea": {
     "test": 1,
     "val": 1,
-    "train": 4
+    "train": 7
   },
   "Bambu_de_la_suerte": {
-    "test": 2,
-    "val": 2,
-    "train": 6
+    "test": 1,
+    "val": 1,
+    "train": 3
   },
   "Begonia_de_flor": {
     "test": 2,
     "val": 2,
-    "train": 6
+    "train": 12
   },
   "Begonia_de_hoja": {
-    "test": 1,
-    "val": 1,
-    "train": 7
+    "test": 2,
+    "val": 2,
+    "train": 6
   },
   "Biznaga": {
     "test": 1,
@@ -75,24 +75,24 @@
     "train": 7
   },
   "Buganvilia": {
-    "test": 6,
-    "val": 6,
-    "train": 30
+    "test": 8,
+    "val": 8,
+    "train": 35
   },
   "Cactus_viejito": {
-    "test": 2,
-    "val": 2,
-    "train": 6
+    "test": 1,
+    "val": 1,
+    "train": 3
   },
   "Calatea": {
     "test": 1,
     "val": 1,
-    "train": 7
+    "train": 3
   },
   "Capuchina": {
-    "test": 2,
-    "val": 2,
-    "train": 6
+    "test": 1,
+    "val": 1,
+    "train": 3
   },
   "Cempasuchil": {
     "test": 1,
@@ -102,12 +102,12 @@
   "Cipres_limon": {
     "test": 1,
     "val": 1,
-    "train": 4
+    "train": 5
   },
   "Citricos": {
-    "test": 4,
-    "val": 4,
-    "train": 21
+    "test": 6,
+    "val": 6,
+    "train": 26
   },
   "Clavel_de_muerto": {
     "test": 3,
@@ -115,23 +115,23 @@
     "train": 11
   },
   "Cola_de_burro": {
-    "test": 1,
-    "val": 1,
+    "test": 2,
+    "val": 2,
     "train": 7
   },
   "Coleo": {
     "test": 4,
     "val": 4,
-    "train": 16
+    "train": 20
   },
   "Collar_de_perlas": {
-    "test": 2,
-    "val": 2,
-    "train": 6
-  },
-  "Cordyline": {
     "test": 1,
     "val": 1,
+    "train": 5
+  },
+  "Cordyline": {
+    "test": 2,
+    "val": 2,
     "train": 7
   },
   "Corona_de_Cristo": {
@@ -145,69 +145,74 @@
     "train": 17
   },
   "Cuna_de_Moises": {
-    "test": 2,
-    "val": 2,
-    "train": 12
+    "test": 3,
+    "val": 3,
+    "train": 17
   },
   "Diefenbaquia": {
     "test": 2,
     "val": 2,
-    "train": 6
+    "train": 9
   },
   "Diente_de_leon": {
-    "test": 2,
-    "val": 2,
-    "train": 6
+    "test": 1,
+    "val": 1,
+    "train": 3
   },
   "Dipladenia": {
-    "test": 2,
-    "val": 2,
-    "train": 12
+    "test": 3,
+    "val": 3,
+    "train": 14
   },
   "Dracena_marginata": {
     "test": 2,
     "val": 2,
-    "train": 6
+    "train": 8
   },
   "Duranta": {
-    "test": 2,
-    "val": 2,
-    "train": 6
-  },
-  "Echeveria": {
-    "test": 4,
-    "val": 4,
-    "train": 16
-  },
-  "Esparrago_cola_de_zorro": {
-    "test": 2,
-    "val": 2,
-    "train": 6
-  },
-  "Falsa_aralia": {
-    "test": 2,
-    "val": 2,
-    "train": 6
-  },
-  "Falso_brezo": {
-    "test": 2,
-    "val": 2,
-    "train": 6
-  },
-  "Farolito_chino": {
-    "test": 2,
-    "val": 2,
-    "train": 6
-  },
-  "Ficus_benjamina": {
     "test": 1,
     "val": 1,
     "train": 4
   },
-  "Ficus_hoja_de_violin": {
-    "test": 2,
-    "val": 2,
+  "Echeveria": {
+    "test": 4,
+    "val": 4,
+    "train": 19
+  },
+  "Esparrago_cola_de_zorro": {
+    "test": 1,
+    "val": 1,
     "train": 6
+  },
+  "Falsa_aralia": {
+    "test": 1,
+    "val": 1,
+    "train": 5
+  },
+  "Falso_brezo": {
+    "test": 1,
+    "val": 1,
+    "train": 7
+  },
+  "Farolito_chino": {
+    "test": 1,
+    "val": 1,
+    "train": 5
+  },
+  "Ficus_benjamina": {
+    "test": 1,
+    "val": 1,
+    "train": 6
+  },
+  "Ficus_hoja_de_violin": {
+    "test": 1,
+    "val": 1,
+    "train": 3
+  },
+  "Filodendro_Birkin": {
+    "test": 1,
+    "val": 1,
+    "train": 3
   },
   "Filodendro_hoja_partida": {
     "test": 2,
@@ -217,57 +222,57 @@
   "Fucsia": {
     "test": 1,
     "val": 1,
-    "train": 5
+    "train": 7
   },
   "Gardenia": {
-    "test": 1,
-    "val": 1,
-    "train": 5
+    "test": 2,
+    "val": 2,
+    "train": 8
   },
   "Gazania": {
-    "test": 2,
-    "val": 2,
-    "train": 6
+    "test": 1,
+    "val": 1,
+    "train": 3
   },
   "Geranio": {
-    "test": 12,
-    "val": 12,
-    "train": 58
+    "test": 13,
+    "val": 13,
+    "train": 60
   },
   "Granado": {
-    "test": 2,
-    "val": 2,
-    "train": 6
+    "test": 1,
+    "val": 1,
+    "train": 3
   },
   "Haworthia_cebra": {
-    "test": 2,
-    "val": 2,
-    "train": 6
+    "test": 1,
+    "val": 1,
+    "train": 3
   },
   "Helecho_de_Boston": {
     "test": 2,
     "val": 2,
-    "train": 6
+    "train": 11
   },
   "Hibisco": {
-    "test": 2,
-    "val": 2,
-    "train": 12
+    "test": 3,
+    "val": 3,
+    "train": 14
   },
   "Higuera": {
-    "test": 2,
-    "val": 2,
-    "train": 6
+    "test": 1,
+    "val": 1,
+    "train": 4
   },
   "Impatiens": {
-    "test": 2,
-    "val": 2,
-    "train": 11
+    "test": 3,
+    "val": 3,
+    "train": 14
   },
   "Kalanchoe_de_flor": {
     "test": 3,
     "val": 3,
-    "train": 13
+    "train": 16
   },
   "Kalanchoe_de_paleta": {
     "test": 1,
@@ -275,24 +280,24 @@
     "train": 7
   },
   "Lantana": {
-    "test": 2,
-    "val": 2,
-    "train": 6
+    "test": 1,
+    "val": 1,
+    "train": 3
   },
   "Lengua_de_suegra": {
     "test": 4,
     "val": 4,
-    "train": 21
+    "train": 22
   },
   "Lirio_africano": {
-    "test": 2,
-    "val": 2,
-    "train": 6
+    "test": 1,
+    "val": 1,
+    "train": 3
   },
   "Mala_madre": {
     "test": 2,
     "val": 2,
-    "train": 7
+    "train": 9
   },
   "Maranta": {
     "test": 1,
@@ -302,7 +307,7 @@
   "Margarita": {
     "test": 2,
     "val": 2,
-    "train": 9
+    "train": 11
   },
   "Monstera": {
     "test": 1,
@@ -310,34 +315,34 @@
     "train": 3
   },
   "Monstera_adansonii": {
-    "test": 2,
-    "val": 2,
-    "train": 6
-  },
-  "No_planta": {
     "test": 1,
     "val": 1,
-    "train": 7
+    "train": 3
+  },
+  "No_planta": {
+    "test": 18,
+    "val": 18,
+    "train": 82
   },
   "Nopal": {
-    "test": 2,
-    "val": 2,
-    "train": 6
+    "test": 1,
+    "val": 1,
+    "train": 4
   },
   "Ojo_de_poeta": {
     "test": 1,
     "val": 1,
-    "train": 6
+    "train": 7
   },
   "Olivo": {
-    "test": 2,
-    "val": 2,
-    "train": 6
+    "test": 1,
+    "val": 1,
+    "train": 4
   },
   "Oreja_de_elefante": {
-    "test": 2,
-    "val": 2,
-    "train": 6
+    "test": 1,
+    "val": 1,
+    "train": 3
   },
   "Orquidea_mariposa": {
     "test": 2,
@@ -345,49 +350,49 @@
     "train": 7
   },
   "Palma_abanico_Licuala": {
-    "test": 2,
-    "val": 2,
-    "train": 6
+    "test": 1,
+    "val": 1,
+    "train": 4
   },
   "Palma_areca": {
     "test": 1,
     "val": 1,
-    "train": 3
+    "train": 4
   },
   "Palma_de_Madagascar": {
-    "test": 1,
-    "val": 1,
-    "train": 6
-  },
-  "Palma_de_salon": {
     "test": 2,
     "val": 2,
     "train": 6
+  },
+  "Palma_de_salon": {
+    "test": 1,
+    "val": 1,
+    "train": 3
   },
   "Palmera_de_abanico": {
     "test": 2,
     "val": 2,
-    "train": 7
+    "train": 9
   },
   "Palmera_enana": {
-    "test": 1,
-    "val": 1,
-    "train": 7
-  },
-  "Palo_de_Brasil": {
-    "test": 4,
-    "val": 4,
-    "train": 18
-  },
-  "Papayo": {
     "test": 2,
     "val": 2,
+    "train": 8
+  },
+  "Palo_de_Brasil": {
+    "test": 5,
+    "val": 5,
+    "train": 21
+  },
+  "Papayo": {
+    "test": 1,
+    "val": 1,
     "train": 6
   },
   "Pata_de_elefante": {
     "test": 1,
     "val": 1,
-    "train": 3
+    "train": 6
   },
   "Peperomia_Rosso": {
     "test": 1,
@@ -397,7 +402,7 @@
   "Peperomia_obtusifolia": {
     "test": 1,
     "val": 1,
-    "train": 5
+    "train": 6
   },
   "Peperomia_sandia": {
     "test": 1,
@@ -407,12 +412,12 @@
   "Pitaya": {
     "test": 1,
     "val": 1,
-    "train": 7
+    "train": 3
   },
   "Planta_china_del_dinero": {
-    "test": 1,
-    "val": 1,
-    "train": 6
+    "test": 2,
+    "val": 2,
+    "train": 7
   },
   "Planta_de_globos": {
     "test": 2,
@@ -420,19 +425,19 @@
     "train": 8
   },
   "Planta_de_lunares": {
-    "test": 2,
-    "val": 2,
-    "train": 6
+    "test": 1,
+    "val": 1,
+    "train": 5
   },
   "Planta_mosaico": {
-    "test": 2,
-    "val": 2,
-    "train": 6
+    "test": 1,
+    "val": 1,
+    "train": 4
   },
   "Potos": {
-    "test": 4,
-    "val": 4,
-    "train": 21
+    "test": 5,
+    "val": 5,
+    "train": 24
   },
   "Romero": {
     "test": 1,
@@ -440,24 +445,24 @@
     "train": 3
   },
   "Rosa_del_desierto": {
-    "test": 1,
-    "val": 1,
-    "train": 3
+    "test": 2,
+    "val": 2,
+    "train": 7
   },
   "Rosal": {
     "test": 4,
     "val": 4,
-    "train": 18
+    "train": 20
   },
   "Salvia_azul": {
     "test": 1,
     "val": 1,
-    "train": 4
+    "train": 6
   },
   "Salvia_mexicana": {
-    "test": 2,
-    "val": 2,
-    "train": 6
+    "test": 1,
+    "val": 1,
+    "train": 3
   },
   "Siempreviva": {
     "test": 2,
@@ -465,23 +470,23 @@
     "train": 12
   },
   "Singonio": {
-    "test": 2,
-    "val": 2,
-    "train": 6
+    "test": 1,
+    "val": 1,
+    "train": 3
   },
   "Tecomaria": {
-    "test": 2,
-    "val": 2,
-    "train": 6
+    "test": 1,
+    "val": 1,
+    "train": 3
   },
   "Vinca": {
-    "test": 2,
-    "val": 2,
-    "train": 6
+    "test": 1,
+    "val": 1,
+    "train": 3
   },
   "Zamioculca": {
-    "test": 2,
-    "val": 2,
-    "train": 6
+    "test": 1,
+    "val": 1,
+    "train": 3
   }
 }
