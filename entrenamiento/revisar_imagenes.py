@@ -17,7 +17,7 @@ NOMBRE_VALIDO = re.compile(r"^[A-Za-z0-9_]+$")
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--carpeta", default=str(RAIZ / "Imagenes antes de procesar"))
+    ap.add_argument("--carpeta", default=str(RAIZ / "Imagenes"))
     ap.add_argument("--minimo", type=int, default=5, help="fotos mínimas por clase para entrenarla")
     args = ap.parse_args()
     origen = Path(args.carpeta)
