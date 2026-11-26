@@ -25,7 +25,6 @@ garden-together/
 ├── Imagenes/                 Fotos limpias, una carpeta por planta (las usa el entrenamiento)
 ├── supabase/esquema.sql      Tablas de la base de datos
 ├── entrenamiento/            Scripts para preparar las fotos y entrenar el modelo
-│   ├── limpiar_imagenes.py   Limpia las fotos sin procesar y las agrupa por planta en Imagenes/
 │   ├── revisar_imagenes.py   Valida las fotos de Imagenes/
 │   └── entrenar_modelo.py    Entrena el modelo (local, o Google Colab con el .ipynb)
 ├── herramientas/             Scripts que no entrenan el modelo
@@ -123,7 +122,7 @@ Las fotos ya limpias vienen en `Imagenes/`, una carpeta por planta. Con el entor
 
 Para usar el modelo en otra computadora, instala ahí la **misma versión** de TensorFlow que dice `modelo/reporte.json`.
 
-**Agregar fotos nuevas.** Ponlas sin carpetas en `Imagenes antes de procesar/` (esa carpeta no se sube a git), con el nombre de la planta al inicio del archivo, por ejemplo `Aloe__foto123.jpg`. Luego `python entrenamiento/limpiar_imagenes.py --solo-ver` muestra qué haría, y sin `--solo-ver` descarta formatos inválidos, fotos dañadas, pequeñas o duplicadas y copia las válidas a `Imagenes/<Planta>/`.
+**Agregar fotos nuevas.** Guárdalas en `Imagenes antes de procesar/<Planta>/` (esa carpeta no se sube a git) con el nombre `<id>_NNN.jpg`, donde `<id>` es el de la planta en `data/Datos plantas.xlsx` (por ejemplo `Aloe/aloe_012.jpg`). Cópialas también a `Imagenes/<Planta>/`, que es la carpeta que usa el entrenamiento, y valida con `python entrenamiento/revisar_imagenes.py`.
 
 **Google Colab.** Si prefieres entrenar con GPU, sube `entrenamiento/entrenar_modelo.ipynb` a Colab y sigue las instrucciones de su primera celda.
 
