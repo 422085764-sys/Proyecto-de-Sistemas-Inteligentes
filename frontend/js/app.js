@@ -333,7 +333,7 @@ function cerrarPanel() { $("#panel").hidden = true; }
 function pintarJardin() {
   const lista = $("#lista-jardin");
   if (!estado.jardin.length) {
-    lista.innerHTML = `<p class="vacio">Tu jardín está vacío. Escanea una planta o búscala en la Base de Datos.</p>`;
+    lista.innerHTML = `<p class="vacio">Tu jardín está vacío. Escanea una planta o búscala en El semillero.</p>`;
     return;
   }
   lista.innerHTML = estado.jardin.map((item) => {
