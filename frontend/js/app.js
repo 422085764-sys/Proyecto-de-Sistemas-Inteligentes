@@ -176,9 +176,17 @@ function mostrarFoto(url) {
   $("#visor-vacio").hidden = true;
 }
 
+
+function elegirFoto(conCamara = false) {
+  const input = $("#archivo");
+  if (conCamara) input.setAttribute("capture", "environment");
+  else input.removeAttribute("capture");
+  input.click();
+}
+
 async function iniciarCamara() {
   mostrarVista("explorador");
-  if (!navigator.mediaDevices?.getUserMedia) { $("#archivo").click(); return; }
+  if (!navigator.mediaDevices?.getUserMedia) { elegirFoto(true); return; }
   try {
     estado.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 1280 } } });
     const v = $("#video");
@@ -191,7 +199,7 @@ async function iniciarCamara() {
     cartel("Modo exploración activado", "Encuadra la planta y presiona E para capturar.");
   } catch {
     aviso("No se pudo abrir la cámara. Sube una foto.");
-    $("#archivo").click();
+    elegirFoto(true);
   }
 }
 
@@ -470,12 +478,12 @@ menuEsc.addEventListener("click", (e) => {
   const accion = e.target.dataset.accion;
   menuEsc.hidden = true;
   if (accion === "camara") iniciarCamara();
-  if (accion === "subir") $("#archivo").click();
+  if (accion === "subir") elegirFoto();
 });
 document.addEventListener("click", () => (menuEsc.hidden = true));
 $("#archivo").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) analizar(f); e.target.value = ""; });
 $("#btn-capturar").addEventListener("click", capturar);
-visor.addEventListener("click", () => { if (!estado.stream && $("#foto").hidden) $("#archivo").click(); });
+visor.addEventListener("click", () => { if (!estado.stream && $("#foto").hidden) elegirFoto(); });
 
 ["dragenter", "dragover"].forEach((t) => visor.addEventListener(t, (e) => { e.preventDefault(); visor.classList.add("arrastrando"); }));
 ["dragleave", "drop"].forEach((t) => visor.addEventListener(t, () => visor.classList.remove("arrastrando")));
