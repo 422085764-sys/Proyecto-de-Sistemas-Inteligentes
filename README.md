@@ -62,14 +62,14 @@ El entorno virtual guarda las librerías del proyecto sin mezclarlas con el rest
 **Windows.** TensorFlow instala archivos con rutas muy largas y Windows falla si pasan de 260 caracteres. Por eso conviene crear el entorno en una **ruta corta fuera del proyecto**, por ejemplo `C:\venvs\garden-together`:
 
 ```
-py -3.12 -m venv C:\venvs\garden-together
+py -3.12 -m venv garden-together
 ```
 
 Activarlo (hay que hacerlo cada vez que abras una terminal nueva):
 
 ```
-CMD:         C:\venvs\garden-together\Scripts\activate.bat
-PowerShell:  C:\venvs\garden-together\Scripts\Activate.ps1
+CMD:         garden-together\Scripts\activate.bat
+PowerShell:  garden-together\Scripts\Activate.ps1
 ```
 
 Si PowerShell dice que *la ejecución de scripts está deshabilitada*, usa CMD, o permite scripts solo para esa ventana con `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` y vuelve a activarlo.
